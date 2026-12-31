@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><meta name="theme-color" content="#f8f9f6"><title>PathAtlas · 人生与发展知识库</title>
+<link rel="stylesheet" href="style.css"></head>
+<body>
+<section id="authGate" class="auth-gate"><div class="auth-card"><h1>PathAtlas</h1><p id="authMessage">正在连接工作空间…</p><form id="loginForm" hidden><label for="email">邮箱</label><input type="email" id="email" required autocomplete="email"><label for="password">密码</label><input type="password" id="password" required minlength="8" autocomplete="current-password"><div class="auth-actions"><button class="btn primary" type="submit">登录</button><button class="btn" type="button" id="registerBtn">注册</button></div></form><button class="btn" id="gateSignOut" hidden>退出登录</button></div></section><div class="shell" hidden>
+<aside class="sidebar" id="sidebar">
+<div class="brand"><div class="brandmark"><span></span><span></span><span></span><span></span></div><div><strong>PathAtlas</strong><small>人生与发展知识库</small></div></div>
+<div class="workspace"><div class="workspace-avatar">P</div><div><b>我的工作空间</b><small>个人知识库</small></div><span class="chevron">⌄</span></div>
+<nav id="nav"></nav>
+<div class="side-bottom"><button class="nav-item" data-page="settings"><span class="nav-icon">⚙</span>数据与设置</button><div class="local-info"><span class="status"></span> <span id="syncState">连接中</span></div></div>
+</aside>
+<div class="main"><header class="topbar"><button class="mobile-toggle icon-btn" id="mobileToggle" aria-label="打开导航">☰</button><div id="breadcrumb">工作空间 <span>/</span> 总览</div><div class="top-actions"><button class="search-trigger" id="searchTrigger"><span>⌕</span> 全局搜索 <kbd>Ctrl K</kbd></button><button class="btn small" id="logoutBtn">退出</button><button class="avatar" data-page="profile" aria-label="个人画像">P</button></div></header>
+<main id="content" tabindex="-1"></main><footer>PathAtlas <span>·</span> 独立思考，持续探索。</footer></div>
+</div>
+<div id="overlay"></div><div id="toast" role="status" aria-live="polite"></div>
+<script src="config.js" defer></script><script src="cloud.js" defer></script><script src="app.js" defer></script></body></html>
