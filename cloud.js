@@ -24,7 +24,7 @@ const cloud=(()=> {
   async function api(path,opts={}){return request("/rest/v1/"+path,{...opts,token:await token()})}
   return {configured:safe,get session(){return session},api,async user(){return request("/auth/v1/user",{token:await token()})},
     async login(email,password){takeSession(await request("/auth/v1/token?grant_type=password",{method:"POST",body:{email,password}}))},
-    async signup(email,password){await request("/auth/v1/signup?redirect_to="+encodeURIComponent(location.origin+"/"),{method:"POST",body:{email,password}})},
+    async signup(email,password){await request("/auth/v1/signup?redirect_to="+encodeURIComponent(new URL("./",location.href).href),{method:"POST",body:{email,password}})},
     async signout(){try{if(session)await request("/auth/v1/logout",{method:"POST",token:await token()})}finally{store(null)}},
     async acceptCallback(){const p=new URLSearchParams(location.hash.slice(1));if(!p.has("access_token"))return;const s={access_token:p.get("access_token"),refresh_token:p.get("refresh_token"),expires_in:Number(p.get("expires_in"))||3600};history.replaceState(null,"",location.pathname);takeSession(s)}
   };
