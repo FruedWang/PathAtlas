@@ -19,3 +19,14 @@ create policy memories_storage_read on storage.objects for select to authenticat
 create policy memories_storage_create on storage.objects for insert to authenticated with check(bucket_id='pathatlas-memories' and public.pathatlas_role()='owner' and name ~ '^[0-9a-f-]{36}\.jpg$');
 create policy memories_storage_delete on storage.objects for delete to authenticated using(bucket_id='pathatlas-memories' and public.pathatlas_role()='owner');
 commit;
+
+-- 2027 shared gallery upgrade. Existing installations: run only the following transaction.
+begin;
+-- Existing photos remain; new uploads track their author.
+alter table public.pathatlas_memories add column if not exists uploader_id uuid;
+alter table public.pathatlas_memories alter column uploader_id set default auth.uid();
+alter policy memories_create on public.pathatlas_memories with check (public.pathatlas_role() in ('owner','friend') and uploader_id=auth.uid() and exists (select 1 from storage.objects o where o.bucket_id='pathatlas-memories' and o.name=object_path and o.owner_id=auth.uid()::text));
+alter policy memories_delete on public.pathatlas_memories using (public.pathatlas_role()='owner' or (public.pathatlas_role()='friend' and uploader_id=auth.uid()));
+alter policy memories_storage_create on storage.objects with check (bucket_id='pathatlas-memories' and public.pathatlas_role() in ('owner','friend') and name ~ '^[0-9a-f-]{36}[.]jpg$' and owner_id=auth.uid()::text);
+alter policy memories_storage_delete on storage.objects using (bucket_id='pathatlas-memories' and (public.pathatlas_role()='owner' or (public.pathatlas_role()='friend' and owner_id=auth.uid()::text)));
+commit;
